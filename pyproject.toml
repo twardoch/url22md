@@ -70,9 +70,13 @@ local_scheme = "no-local-version"
 version-file = "src/url22md/_version.py"
 
 [tool.hatch.build.targets.sdist]
-exclude = ["_private/", "issues/", ".omc/", "dist/", ".DS_Store", "*.egg-info/"]
+exclude = [
+    "_private/", "issues/", ".omc/", "dist/", ".DS_Store", "*.egg-info/",
+    "AGENTS.md", "AGENTS.override.md", "CLAUDE.md", "CLAUDE.local.md", "GEMINI.md", "copilot-instructions.md",
+]
 
 [tool.hatch.build.targets.wheel]
+exclude = ["AGENTS.md", "AGENTS.override.md", "CLAUDE.md", "CLAUDE.local.md", "GEMINI.md", "copilot-instructions.md"]
 packages = ["src/url22md"]
 
 [tool.hatch.envs.test]

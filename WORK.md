@@ -2,6 +2,10 @@
 
 <!-- this_file: WORK.md -->
 
+## Packaging privacy fix
+
+Excluded agent instruction files from both build targets. Verified the source distribution, the wheel built from it, and the wheel built directly from the checkout. The test suite passed all 48 tests.
+
 ## Current Status
 
 **Version**: 1.0.0 (Complete)

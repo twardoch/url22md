@@ -6,6 +6,10 @@ All notable changes to url22md are documented here.
 
 ## Unreleased (2026-06-29)
 
+### Security
+
+- Excluded agent instruction files from wheels and source distributions to keep session memory out of published packages.
+
 ### Changed
 - Simplified TOOLS registry from 9 slots to 6 distinct engines: trafilatura (1), crawl4ai (2), playwright (3), firecrawl (4), jina (5), readability (6). Fallback chain now runs 1→2→3→4→5→6.
 - `process_urls()` signature: added `output_dir` parameter; writes individual `.md` files and JSONL records inline; returns summary dict `{total, processed, skipped, succeeded, failed}` instead of a list.
