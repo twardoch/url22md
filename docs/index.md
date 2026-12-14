@@ -8,7 +8,7 @@ nav_order: 1
 
 Convert HTTP(S) URLs to clean Markdown. Six extraction engines, directed fallback chains, and a quality scorer keep the best result automatically.
 
----
+______________________________________________________________________
 
 ## How web-to-Markdown extraction works
 
@@ -37,20 +37,20 @@ After fetching:
 
 Every extracted Markdown string is scored 0.0–1.0 by `assess_quality()`:
 
-| Signal | Points |
-|--------|--------|
-| Prose word count ≥ 200 | +0.40 |
-| Prose word count 100–199 | +0.30 |
-| Prose word count 30–99 | +0.15 |
-| Sentence detection (≥ 3) | +0.15 |
-| Heading present | +0.15 |
-| Multiple paragraphs | +0.10 |
-| Markdown links | +0.10 |
-| HTML tags > 20 | −0.30 |
-| CSS/JS boilerplate patterns | −0.10 to −0.30 |
-| Brace-heavy content (JSON/CSS) | −0.10 to −0.20 |
-| Repetitive short lines (nav menus) | −0.20 |
-| Framework/CMS class noise | −0.20 |
+| Signal                             | Points         |
+| ---------------------------------- | -------------- |
+| Prose word count ≥ 200             | +0.40          |
+| Prose word count 100–199           | +0.30          |
+| Prose word count 30–99             | +0.15          |
+| Sentence detection (≥ 3)           | +0.15          |
+| Heading present                    | +0.15          |
+| Multiple paragraphs                | +0.10          |
+| Markdown links                     | +0.10          |
+| HTML tags > 20                     | −0.30          |
+| CSS/JS boilerplate patterns        | −0.10 to −0.30 |
+| Brace-heavy content (JSON/CSS)     | −0.10 to −0.20 |
+| Repetitive short lines (nav menus) | −0.20          |
+| Framework/CMS class noise          | −0.20          |
 
 If the score is below `QUALITY_THRESHOLD` (0.5), the cascade follows the configured fallback to the next engine and tries again. The first result meeting the threshold is returned; if nothing crosses it, the highest-scoring result is kept.
 
@@ -70,7 +70,7 @@ Each tool has a specific next-tool on failure — not a simple ordered list:
 
 Use `--tool N` to start from any engine and follow its chain.
 
----
+______________________________________________________________________
 
 ## Installation
 
@@ -85,7 +85,7 @@ playwright install chromium
 crawl4ai-setup
 ```
 
----
+______________________________________________________________________
 
 ## Quick start
 
@@ -103,20 +103,20 @@ cat urls.txt | url22md --output_dir ./output
 url22md --url "https://spa.example.com" --tool 3
 ```
 
----
+______________________________________________________________________
 
 ## Tool reference
 
-| # | Engine | JS | Fallback | Requires |
-|---|--------|----|----------|---------|
-| 1 | trafilatura | No | → 2 | nothing |
-| 2 | crawl4ai | Yes | → 3 | `crawl4ai-setup` |
-| 3 | playwright | Yes | → 4 | `playwright install chromium` |
-| 4 | firecrawl | Yes (cloud) | → 5 | `FIRECRAWL_API_KEY` |
-| 5 | jina | Yes (cloud) | → 6 | `JINA_API_KEY` |
-| 6 | readability | No | — | nothing |
+| #   | Engine      | JS          | Fallback | Requires                      |
+| --- | ----------- | ----------- | -------- | ----------------------------- |
+| 1   | trafilatura | No          | → 2      | nothing                       |
+| 2   | crawl4ai    | Yes         | → 3      | `crawl4ai-setup`              |
+| 3   | playwright  | Yes         | → 4      | `playwright install chromium` |
+| 4   | firecrawl   | Yes (cloud) | → 5      | `FIRECRAWL_API_KEY`           |
+| 5   | jina        | Yes (cloud) | → 6      | `JINA_API_KEY`                |
+| 6   | readability | No          | —        | nothing                       |
 
----
+______________________________________________________________________
 
 ## Python API
 
@@ -142,7 +142,7 @@ print(summary)
 # {'total': 2, 'processed': 2, 'skipped': 0, 'succeeded': 2, 'failed': 0}
 ```
 
----
+______________________________________________________________________
 
 ## JSONL report
 
@@ -155,6 +155,6 @@ Every run appends one record per URL to a crash-safe JSONL file:
 
 URLs already in the report are skipped on the next run. Use `--clean` to start fresh or `--Force` to re-process.
 
----
+______________________________________________________________________
 
 [GitHub](https://github.com/twardoch/url22md) · [PyPI](https://pypi.org/project/url22md/) · Apache 2.0

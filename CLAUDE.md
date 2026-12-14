@@ -42,17 +42,17 @@ python -m url22md --url "https://example.com" --tool 1 --verbose
 
 The core design uses directed fallback chains (not a simple linear cascade). Each tool has a specific next-tool on failure or low quality. `--tool N` starts from tool N and follows its chain.
 
-| Tool | Engine | JS | Fallback | Notes |
-|------|--------|----|----------|-------|
-| 1 | `trafilatura` | No | → 5 | Fastest. Default start. Native Markdown output |
-| 2 | `trafilatura` (strict) | No | none | Same engine, no fallback |
-| 3 | `readability-lxml` + `markdownify` | No | → 5 | Article-focused extraction |
-| 4 | `readability-lxml` + `markdownify` (strict) | No | none | Same engine, no fallback |
-| 5 | `playwright` + `markdownify` | Yes | → 6 | Local headless Chromium rendering |
-| 6 | `firecrawl-py` | Yes | → 7 | Cloud API. Requires `FIRECRAWL_API_KEY` |
-| 7 | Jina Reader API | Yes | → 2 | Cloud API. Requires `JINA_API_KEY` |
-| 8 | `crawl4ai` | Yes | → 6 | Stealth + anti-bot (magic, user sim). Requires `crawl4ai-setup` |
-| 9 | `crawl4ai` (fit) | Yes | → 5 | PruningContentFilter for fit_markdown. Requires `crawl4ai-setup` |
+| Tool | Engine                                      | JS  | Fallback | Notes                                                            |
+| ---- | ------------------------------------------- | --- | -------- | ---------------------------------------------------------------- |
+| 1    | `trafilatura`                               | No  | → 5      | Fastest. Default start. Native Markdown output                   |
+| 2    | `trafilatura` (strict)                      | No  | none     | Same engine, no fallback                                         |
+| 3    | `readability-lxml` + `markdownify`          | No  | → 5      | Article-focused extraction                                       |
+| 4    | `readability-lxml` + `markdownify` (strict) | No  | none     | Same engine, no fallback                                         |
+| 5    | `playwright` + `markdownify`                | Yes | → 6      | Local headless Chromium rendering                                |
+| 6    | `firecrawl-py`                              | Yes | → 7      | Cloud API. Requires `FIRECRAWL_API_KEY`                          |
+| 7    | Jina Reader API                             | Yes | → 2      | Cloud API. Requires `JINA_API_KEY`                               |
+| 8    | `crawl4ai`                                  | Yes | → 6      | Stealth + anti-bot (magic, user sim). Requires `crawl4ai-setup`  |
+| 9    | `crawl4ai` (fit)                            | Yes | → 5      | PruningContentFilter for fit_markdown. Requires `crawl4ai-setup` |
 
 Default chain: 1 → 5 → 6 → 7 → 2 (stop).
 
@@ -61,6 +61,7 @@ Default chain: 1 → 5 → 6 → 7 → 2 (stop).
 Entry point: `url22md/__main__.py` using `fire` CLI framework.
 
 Key arguments:
+
 - `--url URL` — single URL
 - `--urls_path FILE` — file with one URL per line (also accepts stdin)
 - `--output_dir PATH` — output directory (default: current dir)
@@ -74,13 +75,13 @@ Key arguments:
 
 ## Module Structure
 
-| Module | Role |
-|--------|------|
-| `url22md/__init__.py` | Package exports: `run_conversion`, `ToolResult`, `TOOLS`, `FALLBACKS`, `url2filename` |
-| `url22md/__main__.py` | Fire CLI entry point (`cli()` → `run_conversion()`) |
-| `url22md/tools.py` | 7 async extraction tools (9 registry entries) + `ToolResult` dataclass + `assess_quality()` scorer + `TOOLS` registry + `FALLBACKS` chain |
-| `url22md/converter.py` | Fallback chain orchestrator (`convert_single_url`), batch processor (`process_urls`), sync entry (`run_conversion`) |
-| `url22md/utils.py` | `url2filename`, `build_proxy_url`, JSONL read/append, `read_urls_input`, logging setup |
+| Module                 | Role                                                                                                                                      |
+| ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| `url22md/__init__.py`  | Package exports: `run_conversion`, `ToolResult`, `TOOLS`, `FALLBACKS`, `url2filename`                                                     |
+| `url22md/__main__.py`  | Fire CLI entry point (`cli()` → `run_conversion()`)                                                                                       |
+| `url22md/tools.py`     | 7 async extraction tools (9 registry entries) + `ToolResult` dataclass + `assess_quality()` scorer + `TOOLS` registry + `FALLBACKS` chain |
+| `url22md/converter.py` | Fallback chain orchestrator (`convert_single_url`), batch processor (`process_urls`), sync entry (`run_conversion`)                       |
+| `url22md/utils.py`     | `url2filename`, `build_proxy_url`, JSONL read/append, `read_urls_input`, logging setup                                                    |
 
 ## Key Design Decisions
 

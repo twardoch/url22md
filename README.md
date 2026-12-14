@@ -45,14 +45,14 @@ url22md --url "https://spa-heavy-site.com" --tool 3
 
 url22md tries extraction tools following a directed fallback chain. Each tool has a specific next-tool on failure (not a simple linear sequence). After each attempt it scores the Markdown on prose word count, sentence structure, and penalises CSS/JS boilerplate. The first result scoring above the quality threshold (0.5) is accepted. If nothing meets the threshold, the best result is kept anyway.
 
-| # | Tool | JS | Fallback | Needs |
-|---|------|----|----------|-------|
-| 1 | [trafilatura](https://trafilatura.readthedocs.io/) | No | → 2 | nothing |
-| 2 | [crawl4ai](https://docs.crawl4ai.com/) (anti-bot) | Yes | → 3 | `crawl4ai-setup` |
-| 3 | [playwright](https://playwright.dev/python/) + markdownify | Yes | → 4 | `playwright install chromium` |
-| 4 | [firecrawl](https://firecrawl.dev/) | Yes (cloud) | → 5 | `FIRECRAWL_API_KEY` |
-| 5 | [Jina Reader](https://jina.ai/reader/) | Yes (cloud) | → 6 | `JINA_API_KEY` |
-| 6 | [readability-lxml](https://github.com/buriy/python-readability) + markdownify | No | — | nothing |
+| #   | Tool                                                                          | JS          | Fallback | Needs                         |
+| --- | ----------------------------------------------------------------------------- | ----------- | -------- | ----------------------------- |
+| 1   | [trafilatura](https://trafilatura.readthedocs.io/)                            | No          | → 2      | nothing                       |
+| 2   | [crawl4ai](https://docs.crawl4ai.com/) (anti-bot)                             | Yes         | → 3      | `crawl4ai-setup`              |
+| 3   | [playwright](https://playwright.dev/python/) + markdownify                    | Yes         | → 4      | `playwright install chromium` |
+| 4   | [firecrawl](https://firecrawl.dev/)                                           | Yes (cloud) | → 5      | `FIRECRAWL_API_KEY`           |
+| 5   | [Jina Reader](https://jina.ai/reader/)                                        | Yes (cloud) | → 6      | `JINA_API_KEY`                |
+| 6   | [readability-lxml](https://github.com/buriy/python-readability) + markdownify | No          | —        | nothing                       |
 
 Tools 1 and 6 run locally with no extra setup. Tools 2 and 3 need a local browser install. Tools 4 and 5 call cloud APIs and require API keys. The default cascade follows: 1 → 2 → 3 → 4 → 5 → 6.
 
@@ -64,45 +64,45 @@ url22md [flags]
 
 **Input** (at least one required):
 
-| Flag | Description |
-|------|-------------|
-| `--url URL` | Single URL to convert |
+| Flag               | Description                     |
+| ------------------ | ------------------------------- |
+| `--url URL`        | Single URL to convert           |
 | `--urls_path FILE` | Text file with one URL per line |
-| *(stdin)* | Pipe URLs, one per line |
+| *(stdin)*          | Pipe URLs, one per line         |
 
 **Output**:
 
-| Flag | Default | Description |
-|------|---------|-------------|
-| `--format FMT` | `md` | Output format (see below) |
-| `--output_dir DIR` | `.` | Directory for output files |
-| `--jsonl PATH` | `DIR/_url22md.jsonl` | JSONL progress report path |
+| Flag               | Default              | Description                |
+| ------------------ | -------------------- | -------------------------- |
+| `--format FMT`     | `md`                 | Output format (see below)  |
+| `--output_dir DIR` | `.`                  | Directory for output files |
+| `--jsonl PATH`     | `DIR/_url22md.jsonl` | JSONL progress report path |
 
 **Output formats**:
 
-| Format | Behaviour |
-|--------|-----------|
-| `md` | One `.md` file per URL + JSONL report (default) |
-| `all` | All results in a single `combined.md` (HR + H1 URL separators) + JSONL report |
-| `-` | JSONL records to stdout (no files written) |
+| Format | Behaviour                                                                     |
+| ------ | ----------------------------------------------------------------------------- |
+| `md`   | One `.md` file per URL + JSONL report (default)                               |
+| `all`  | All results in a single `combined.md` (HR + H1 URL separators) + JSONL report |
+| `-`    | JSONL records to stdout (no files written)                                    |
 
 **Extraction control**:
 
-| Flag | Default | Description |
-|------|---------|-------------|
-| `--tool N` | 1 (cascade) | Start from tool N (1-6), follows fallback chain |
-| `--proxy` | off | Route through Webshare proxy |
-| `--Jobs N` | 5 | Max parallel URL conversions |
-| `--Timeout N` | 30 | Per-tool timeout in seconds |
+| Flag          | Default     | Description                                     |
+| ------------- | ----------- | ----------------------------------------------- |
+| `--tool N`    | 1 (cascade) | Start from tool N (1-6), follows fallback chain |
+| `--proxy`     | off         | Route through Webshare proxy                    |
+| `--Jobs N`    | 5           | Max parallel URL conversions                    |
+| `--Timeout N` | 30          | Per-tool timeout in seconds                     |
 
 **Housekeeping**:
 
-| Flag | Description |
-|------|-------------|
-| `--Force` | Re-process URLs even if already in the JSONL report |
-| `--clean` | Delete existing JSONL report before starting |
-| `--Clean_all` | Delete report and all output files listed in it |
-| `--verbose` | Debug-level logging to stderr |
+| Flag          | Description                                         |
+| ------------- | --------------------------------------------------- |
+| `--Force`     | Re-process URLs even if already in the JSONL report |
+| `--clean`     | Delete existing JSONL report before starting        |
+| `--Clean_all` | Delete report and all output files listed in it     |
+| `--verbose`   | Debug-level logging to stderr                       |
 
 ## JSONL report
 

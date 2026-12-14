@@ -11,6 +11,7 @@ Create a resilient, production-ready Python package that converts URLs to Markdo
 ### Multi-Tool Cascade
 
 Six extraction backends with quality-based fallback:
+
 - **Tier 1 (Fast, no JS)**: trafilatura
 - **Tier 2 (JS-capable headless)**: crawl4ai, playwright
 - **Tier 3 (Cloud APIs)**: firecrawl, jina
@@ -39,13 +40,13 @@ Quality threshold of 0.3 determines acceptance; best result returned if none qua
 
 ## Module Structure
 
-| Module | Purpose |
-|--------|---------|
-| `__init__.py` | Package metadata and version |
-| `__main__.py` | Fire CLI with full argument parsing |
+| Module         | Purpose                                                               |
+| -------------- | --------------------------------------------------------------------- |
+| `__init__.py`  | Package metadata and version                                          |
+| `__main__.py`  | Fire CLI with full argument parsing                                   |
 | `converter.py` | Orchestration: cascading tools, concurrent processing, report writing |
-| `tools.py` | Six extraction tool implementations with quality scoring |
-| `utils.py` | Utilities: URL→filename mapping, proxy config, JSONL I/O, logging |
+| `tools.py`     | Six extraction tool implementations with quality scoring              |
+| `utils.py`     | Utilities: URL→filename mapping, proxy config, JSONL I/O, logging     |
 
 ## Future Enhancements
 

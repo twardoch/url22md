@@ -17,10 +17,10 @@ All core modules implemented, tested, and documented.
 ### Completed Modules
 
 1. **url22md/__init__.py** - Package metadata and version
-2. **url22md/__main__.py** - Fire CLI with full argument parsing
-3. **url22md/converter.py** - URL conversion orchestration and concurrent processing
-4. **url22md/tools.py** - Six extraction tool implementations
-5. **url22md/utils.py** - Utility functions for URL handling, proxy config, JSONL I/O
+1. **url22md/__main__.py** - Fire CLI with full argument parsing
+1. **url22md/converter.py** - URL conversion orchestration and concurrent processing
+1. **url22md/tools.py** - Six extraction tool implementations
+1. **url22md/utils.py** - Utility functions for URL handling, proxy config, JSONL I/O
 
 ### Documentation
 
@@ -41,6 +41,7 @@ All core modules implemented, tested, and documented.
 ### Tests Passing
 
 All implemented features verified:
+
 - URL deduplication and filtering
 - Filename generation from URLs
 - JSONL read/write operations
@@ -53,17 +54,17 @@ All implemented features verified:
 ### For Integration Testing
 
 1. Test with live URLs from various domains
-2. Validate cloud API integrations (Firecrawl, Jina)
-3. Performance benchmarking with large batches
-4. Proxy functionality validation with Webshare
+1. Validate cloud API integrations (Firecrawl, Jina)
+1. Performance benchmarking with large batches
+1. Proxy functionality validation with Webshare
 
 ### For Enhancement
 
 1. Add custom quality threshold CLI flag
-2. Implement HTML/JSON output formats
-3. Add per-domain rate limiting
-4. Create plugin system for custom extractors
-5. Expand test coverage to 80%+
+1. Implement HTML/JSON output formats
+1. Add per-domain rate limiting
+1. Create plugin system for custom extractors
+1. Expand test coverage to 80%+
 
 ## Known Limitations
 
